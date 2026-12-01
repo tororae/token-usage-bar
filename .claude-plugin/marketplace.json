@@ -1,0 +1,6 @@
+{
+  "name": "token-usage-bar",
+  "description": "Codex, Gemini (Antigravity) and Claude usage limits as bars above the Claude Code prompt.",
+  "owner": { "name": "appcellent", "url": "https://appcellent.dev" },
+  "plugins": [{ "name": "token-usage-bar", "source": "./" }]
+}
