@@ -27,15 +27,20 @@ From a shell:
 claude plugin install token-usage-bar --marketplace tororae/token-usage-bar
 ```
 
-In the Claude desktop app: click **+** next to the prompt box, then **Plugins**, **Add marketplace**
-with `tororae/token-usage-bar`, then **Add plugin**.
+In the Claude desktop app (Code tab), `/plugin` does not run in the prompt box: click **+** next to
+the prompt box, then **Plugins**, **Add marketplace** with `tororae/token-usage-bar`, then
+**Add plugin** — or run the shell command above. Then start a new session.
 
 ## Requirements
 
-- **Windows** (usage is read by a PowerShell script and Windows Credential Manager)
+Works on **Windows**, **macOS** and **Linux**.
+
 - **Codex**: signed in to the Codex CLI (`~/.codex/auth.json`)
-- **Gemini**: signed in to the Antigravity app; the `agy` CLI, if installed, is used to renew an
-  expired sign-in
+- **Gemini**: signed in to the Antigravity app, whose sign-in is read from the system's secret store
+  (Windows Credential Manager, macOS Keychain, Linux Secret Service via `secret-tool`). The `agy`
+  CLI, if installed, is used to renew an expired sign-in. macOS may ask once to allow Keychain
+  access. *Gemini on macOS and Linux is not yet tested — please open an issue if it shows
+  "Not signed in" while you are signed in.*
 - **Claude**: nothing extra; Claude Code reports its own limits
 - Turn off any service you don't use in the details pane.
 

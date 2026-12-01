@@ -1,6 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, RenderChildren, SessionRateLimit } from 'claude-code'
 
+import { readAll } from './readers'
 import type { BarSettings, Lang, QuotaGroup, Service, ServiceId, Usage, Window } from '../types'
 
 const DEFAULT_SETTINGS: BarSettings = { enabled: { codex: true, gemini: true, claude: true }, minimized: false, lang: 'en' }
@@ -243,13 +244,8 @@ async function refresh($: EngineInterface): Promise<boolean> {
   } catch {
     // keep the last reading
   }
-  const skip = (['codex', 'gemini'] as const).filter(id => !s.enabled[id]).join(',')
   try {
-    const argv = ['powershell.exe', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', `${$.plugin.root}/scripts/usage.ps1`]
-    if (skip) argv.push('-Skip', skip)
-    const { exitCode, stdout, stderr } = await $.process.run(argv, { timeoutMs: 45_000 })
-    if (exitCode !== 0) throw new Error(stderr.trim().split('\n')[0] || `exit ${exitCode}`)
-    const parsed = JSON.parse(stdout.trim()) as Usage
+    const parsed = await readAll($, $.plugin.root, { codex: s.enabled.codex, gemini: s.enabled.gemini })
     if (typeof parsed.tzMinutes === 'number') localOffsetMs = parsed.tzMinutes * 60_000
     await update($, usage, () => parsed)
     await update($, failure, () => null)
