@@ -2,9 +2,20 @@
   "name": "token-usage-bar",
   "version": "0.1.0",
   "description": "A band above the Claude Code prompt showing Codex, Gemini (Antigravity) and Claude 5-hour and weekly usage limits as bars, with a details pane.",
-  "author": { "name": "appcellent", "url": "https://appcellent.dev" },
+  "author": {
+    "name": "appcellent",
+    "url": "https://appcellent.dev"
+  },
   "homepage": "https://appcellent.dev",
   "license": "MIT",
-  "keywords": ["usage", "rate-limit", "codex", "gemini", "antigravity", "claude"],
+  "keywords": [
+    "usage",
+    "rate-limit",
+    "codex",
+    "gemini",
+    "antigravity",
+    "claude"
+  ],
+  "icon": "./.claude-plugin/icon.png",
   "types": "./types/index.d.ts"
 }
