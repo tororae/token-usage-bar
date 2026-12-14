@@ -33,7 +33,15 @@ export type ServiceId = 'codex' | 'gemini' | 'claude'
 /** The person's choices, kept across sessions in $.store under "settings". */
 export type Lang = 'en' | 'ko' | 'ja'
 
-export type BarSettings = { enabled: { codex: boolean; gemini: boolean; claude: boolean }; minimized: boolean; lang: Lang }
+/** What the bars and percents show: the part of each limit used, or the part left. */
+export type BarView = 'used' | 'left'
+
+export type BarSettings = {
+  enabled: { codex: boolean; gemini: boolean; claude: boolean }
+  minimized: boolean
+  lang: Lang
+  view: BarView
+}
 
 declare module 'claude-code' {
   interface PluginState {

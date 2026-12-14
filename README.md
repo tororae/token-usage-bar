@@ -5,6 +5,7 @@ A Claude Code mod that keeps your AI usage limits in sight. A band above the pro
 click on the band opens a details pane.
 
 - Bars for each 5-hour and weekly window, with the time left until each resets
+- Bars show what is used or what is left: pick it in the details pane
 - Shrinks to fit the window; services wrap to a second line when space runs out
 - Minimize to small rings with percentages, or close the band for the session
 - Details pane: turn each service on or off, reset times, Codex reset passes and their expiry,
@@ -48,6 +49,8 @@ Works on **Windows**, **macOS** and **Linux**.
 
 - Click the band to open the details pane, or type `/token-usage-bar` to show the band again,
   refresh and open the pane.
+- **Bars show** in the details pane switches every bar, ring and percent between the part of
+  each limit used (the default) and the part left.
 - `–` minimizes the band to rings, `✕` closes it for this session.
 - Values refresh every 2 minutes.
 
